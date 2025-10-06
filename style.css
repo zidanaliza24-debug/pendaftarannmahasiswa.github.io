@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  background: #ffffff;
+  margin: 40px auto;
+  padding: 35px 45px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+h2 {
+  text-align: center;
+  color: #0d47a1;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.progressbar {
+  display: flex;
+  justify-content: space-between;
+  counter-reset: step;
+  margin: 20px 0 35px;
+}
+
+.progressbar li {
+  list-style: none;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  color: #bbb;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.progressbar li:before {
+  counter-increment: step;
+  content: counter(step);
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 50%;
+  border: 3px solid #bbb;
+  display: block;
+  text-align: center;
+  margin: 0 auto 10px;
+  background: #fff;
+  color: #777;
+  transition: all 0.4s ease;
+}
+
+.progressbar li:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #bbb;
+  top: 17px;
+  left: -50%;
+  z-index: -1;
+  transition: background 0.4s ease;
+}
+
+.progressbar li:first-child:after {
+  content: none;
+}
+
+.progressbar li.active {
+  color: #0d47a1;
+}
+
+.progressbar li.active:before {
+  border-color: #2196f3;
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  color: #fff;
+}
+
+.progressbar li.active + li:after {
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+}
+
+.step {
+  display: none;
+  animation: slideIn 0.4s ease;
+}
+.step.active {
+  display: block;
+}
+
+label {
+  font-weight: 600;
+  color: #0d47a1;
+  display: block;
+  margin-top: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #2196f3;
+  outline: none;
+  box-shadow: 0 0 5px rgba(33,150,243,0.3);
+}
+
+.buttons {
+  text-align: center;
+  margin-top: 25px;
+}
+
+button {
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 5px;
+  transition: all 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.preview-box {
+  background: #f7f9ff;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #d0e2ff;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideIn {
+  from {opacity: 0; transform: translateX(20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
